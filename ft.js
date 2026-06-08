@@ -5,13 +5,15 @@
   // ============================================================
   //  CONFIGURATION
   // ============================================================
-  var scriptTag = document.currentScript || (function() {
+  var WEBSITE_NAME = (function() {
     var scripts = document.getElementsByTagName('script');
-    return scripts[scripts.length - 1];
+    for (var i = scripts.length - 1; i >= 0; i--) {
+      if (scripts[i].src && scripts[i].src.indexOf('seoblogy-tracker') !== -1) {
+        return new URLSearchParams(scripts[i].src.split('?')[1] || '').get('w') || 'unknown';
+      }
+    }
+    return 'unknown';
   })();
-  var WEBSITE_NAME = new URLSearchParams(
-    (scriptTag.src.split('?')[1] || '')
-  ).get('w') || "unknown";
   var SECRET_KEY    = "SeoblogyClickFraud-2026";
   var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxfKpWjYrBK5O0LKnvIcSVbiCs_GsWhFLwMJgASoa51d9mwDIph_1kEoytegvkafTvw/exec";
 
